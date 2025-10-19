@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Danbam Café | Home</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo.jpg">
+  <style>
+    html {
+      scroll-behavior: smooth; /* smooth scroll behavior */
+    }
+
+    /* Animation for Featured Images */
+    .featured img {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .featured img.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Optional: fade-up animation for cards */
+    .featured .card {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .featured .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <nav class="navbar">
+      <div class="brand">
+        <span class="brand-name">Danbam Café</span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Welcome to <span class="highlight">Danbam Café</span></h1>
+      <p>Where every sip and bite feels like home — freshly brewed coffee, creamy milk teas, and delicious comfort food.</p>
+      <a class="btn" href="menu.html">Explore Menu</a>
+    </div>
+    <div class="hero-image">
+      <img src="hero.jpg" alt="Danbam Café drink">
+    </div>
+  </section>
+
+  <!-- INTRO SECTION -->
+  <section class="intro">
+    <div class="intro-box">
+      <h1>Why Choose Danbam Café</h1>
+      <div class="intro-content">
+        <div class="intro-item">
+          <i class="fa-solid fa-mug-hot"></i>
+          <h3>Freshly Brewed</h3>
+          <p>We brew our coffee from premium beans roasted to perfection.</p>
+        </div>
+        <div class="intro-item">
+          <i class="fa-solid fa-seedling"></i>
+          <h3>Handcrafted Drinks</h3>
+          <p>Our frappes, milk teas, and shakes are made with love and creativity.</p>
+        </div>
+        <div class="intro-item">
+          <i class="fa-solid fa-utensils"></i>
+          <h3>Comfort Food</h3>
+          <p>From pasta to buffalo wings — we serve food that warms your soul.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED MENU -->
+  <section id="featured" class="featured">
+    <h2>Featured Favorites</h2>
+    <div class="card-container">
+      <div class="card">
+        <img src="brew.jpg" alt="Coffee">
+        <h3>Classic Brew</h3>
+        <p>Rich and aromatic coffee blend</p>
+      </div>
+      <div class="card">
+        <img src="frappe.jpg" alt="Frappe">
+        <h3>Caramel Frappe</h3>
+        <p>Sweet, creamy, and indulgent</p>
+      </div>
+      <div class="card">
+        <img src="carbonara.jpg" alt="Pasta">
+        <h3>Carbonara Pasta</h3>
+        <p>Creamy comfort food goodness</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Danbam Café</h3>
+        <p>Open daily • 10:00 AM – 10:00 PM</p>
+      </div>
+
+      <div class="paa">
+        <h3>Contact</h3>
+        <p><strong>Phone:</strong> +63 969 317 5211<br></p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Location</h3>
+        <p>6, Block 7, Phase 9, Package, Lot 19 Langit Rd, Caloocan, 1438 Metro Manila</p>
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Danbam Café — Where Coffee Meets Comfort</p>
+    </div>
+  </footer>
+
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <script>
+    // Hero Image Slideshow
+    const images = ["hero.jpg", "hero2.jpg", "hero3.jpg"];
+    let index = 0;
+    const heroImg = document.querySelector(".hero-image img");
+
+    setInterval(() => {
+      index = (index + 1) % images.length;
+      heroImg.style.opacity = 0;
+      setTimeout(() => {
+        heroImg.src = images[index];
+        heroImg.style.opacity = 1;
+      }, 500);
+    }, 4000);
+
+    // Featured Section Animation on Scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.featured img, .featured .card').forEach(el => {
+      observer.observe(el);
+    });
+    
+
+  </script>
+
+  
+</body>
+</html>

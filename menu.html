@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Danbam Café | Menu</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo.jpg">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="navbar">
+      <div class="brand">
+        <span class="brand-name">Danbam Café</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html" class="active">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MENU SECTION -->
+  <section class="menu-section">
+    <h1>Our Menu</h1>
+    <input type="text" id="search" placeholder="Search food or drink...">
+
+    <!-- CATEGORY TABS -->
+    <div class="menu-tabs">
+      <button class="tab active" data-category="all">All</button>
+      <button class="tab" data-category="coffee">Hot Coffee</button>
+      <button class="tab" data-category="frappe">Frappe</button>
+      <button class="tab" data-category="milkshake">Milkshake</button>
+      <button class="tab" data-category="pasta">Pasta</button>
+      <button class="tab" data-category="snacks">Snacks</button>
+    </div>
+
+    <!-- MENU GRID -->
+    <div class="menu-grid" id="menuItems">
+
+      <!-- COFFEE -->
+      <div class="menu-card" data-category="coffee" data-name="cafe latte">
+        <img src="cafelatte.jpg" alt="Coffee">
+        <h3>Café Latté </h3>
+      </div>
+
+      <div class="menu-card" data-category="coffee" data-name="americano">
+        <img src="americano.jpg" alt="Coffee">
+        <h3>Americano</h3>
+      </div>
+
+      <div class="menu-card" data-category="coffee" data-name="cappucino">
+        <img src="capu.jpg" alt="Coffee">
+        <h3>Cappucino</h3>
+      </div> 
+
+
+      <!-- FRAPPE -->
+      <div class="menu-card" data-category="frappe" data-name="caramel frappe">
+        <img src="frappe.jpg" alt="Caramel Frappe">
+        <h3>Caramel Frappe</h3>
+      </div>
+
+       <div class="menu-card" data-category="frappe" data-name="oreo frappe">
+        <img src="oreo.jpg" alt="Caramel Frappe">
+        <h3>Oreo Frost</h3>
+      </div>
+
+      <!-- MILKSHAKE -->
+      <div class="menu-card" data-category="milkshake" data-name="strawberry rose">
+        <img src="straw.jpg" alt="Strawberry Rose">
+        <h3>Strawberry Rose</h3>
+      </div>
+
+      <div class="menu-card" data-category="milkshake" data-name="strawberry oreo">
+        <img src="strawo.jpg" alt="Strawberry Oreo">
+        <h3>Strawberry Oreo</h3>
+      </div>
+
+      <!-- PASTA -->
+      <div class="menu-card" data-category="pasta" data-name="spaghetti">
+        <img src="spag.jpg" alt="Carbonara Pasta">
+        <h3>Spaghetti</h3>
+      </div>
+
+       <div class="menu-card" data-category="pasta" data-name="creamy carbonara">
+        <img src="kalbonara.jpg" alt="Carbonara Pasta">
+        <h3>Creamy Carbonara</h3>
+      </div>
+
+      <!-- SNACKS -->
+      <div class="menu-card" data-category="snacks" data-name="cheesy burger and fries">
+        <img src="burg.jpg" alt="Cheesy Fries">
+        <h3>Cheesy Burger & Fries</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Danbam Café</h3>
+        <p>Open daily • 10:00 AM – 10:00 PM</p>
+      </div>
+      <div class="paa">
+        <h3>Contact</h3>
+        <p><strong>Phone:</strong> +63 969 317 5211<br>
+        
+      </div>
+      <div class="footer-column">
+        <h3>Location</h3>
+        <p>6, Block 7, Phase 9, Package, Lot 19 Langit Rd, Caloocan, 1438 Metro Manila</p>
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Danbam Café — Where Coffee Meets Comfort</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    const search = document.getElementById('search');
+    const items = document.querySelectorAll('#menuItems .menu-card');
+    const tabs = document.querySelectorAll('.tab');
+
+    // SEARCH FUNCTION
+    search.addEventListener('keyup', e => {
+      const term = e.target.value.toLowerCase();
+      items.forEach(item => {
+        const name = item.getAttribute('data-name');
+        item.style.display = name.includes(term) ? 'block' : 'none';
+      });
+    });
+
+    // TAB FILTER
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        const category = tab.getAttribute('data-category');
+        items.forEach(item => {
+          if (category === 'all' || item.getAttribute('data-category') === category) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+
+  </script>
+</body>
+</html>
